@@ -6,13 +6,17 @@ requires = ["hatchling"]
 dev = ["pyright", "pytest"]
 
 [project]
+dependencies = ["numpy"]
 description = "Will's pet robots"
 name = "robots"
 requires-python = ">=3.12"
 version = "0.1.0"
 
+[tool.black]
+line-length = 79
+
 [tool.hatch.build.targets.wheel]
-bypass-selection = true
+packages = ["src/benjamin"]
 
 [tool.pyright]
 include = ["src", "tests"]
