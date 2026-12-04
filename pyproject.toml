@@ -3,10 +3,10 @@ build-backend = "hatchling.build"
 requires = ["hatchling"]
 
 [dependency-groups]
-dev = ["pyright", "pytest"]
+dev = ["mujoco-stubs", "pyright", "pytest"]
 
 [project]
-dependencies = ["numpy"]
+dependencies = ["mujoco", "numpy"]
 description = "Will's pet robots"
 name = "robots"
 requires-python = ">=3.12"

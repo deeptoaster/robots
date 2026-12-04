@@ -1,11 +1,12 @@
 """
 Benjamin's dimensions, leg layout, and leg kinematics.
 
-Lengths are in meters, masses in kilograms, angles in radians, and times in
-seconds. The body's x axis points forward, toward one of the plate's flat
-edges. Dimensions are measured from the current parts, except those marked as
-estimated, which depend on the SG90 and horn stack-up or on which end of each
-hip servo its shaft sits.
+Throughout the package, lengths are in meters, masses in kilograms, angles in
+radians, times in seconds, and torques in newton meters; only printed output
+uses millimeters and degrees. The body's x axis points forward, toward one of
+the plate's flat edges. Dimensions are measured from the current parts, except
+those marked as estimated, which depend on the SG90 and horn stack-up or on
+which end of each hip servo its shaft sits.
 """
 
 import math
@@ -16,6 +17,8 @@ from numpy.typing import NDArray
 
 FloatArray = NDArray[np.float64]
 
+HIP_RANGE = (-1.05, 1.05)
+KNEE_RANGE = (-0.5, 1.5)
 TRIPODS = (
     ("left_back", "left_front", "right_middle"),
     ("left_middle", "right_back", "right_front"),
@@ -93,7 +96,7 @@ class LegMount:
     A hip yaw axis on the body plate and the leg's outward direction.
 
     Attributes:
-        drumstick_side: +1 or -1, the drumstick's side along the leg's y axis.
+        drumstick_side: `1.0` or `-1.0`, the drumstick's side of the thigh.
         name: The leg's name, such as `left_front`.
         outward_yaw: The leg's outward direction in the body frame.
         x: The hip axis's body-frame x position.
@@ -107,7 +110,7 @@ class LegMount:
     y: float
 
 
-def compute_in_plane_radial(
+def compute_in_plane_distance(
     geometry: HexapodGeometry,
     leg_mount: LegMount,
     foot_x: float,
@@ -151,17 +154,20 @@ def compute_leg_joint_angles(
     Returns:
         The hip and knee angles.
     """
-    in_plane_radial = compute_in_plane_radial(
-        geometry, leg_mount, foot_x, foot_y
+    in_plane_distance = compute_in_plane_distance(
+        geometry,
+        leg_mount,
+        foot_x,
+        foot_y,
     )
     plane_offset = leg_mount.drumstick_side * geometry.drumstick_plane_offset
     hip_angle = (
         math.atan2(foot_y - leg_mount.y, foot_x - leg_mount.x)
-        - math.atan2(plane_offset, in_plane_radial)
+        - math.atan2(plane_offset, in_plane_distance)
         - leg_mount.outward_yaw
     )
     knee_sine = (
-        in_plane_radial - geometry.thigh_length
+        in_plane_distance - geometry.thigh_length
     ) / geometry.knee_to_foot_length
     return math.remainder(hip_angle, math.tau), math.asin(
         max(-1.0, min(1.0, knee_sine))
@@ -169,13 +175,14 @@ def compute_leg_joint_angles(
 
 
 def compute_neutral_foot_position(
-    geometry: HexapodGeometry, leg_mount: LegMount
+    geometry: HexapodGeometry,
+    leg_mount: LegMount,
 ) -> FloatArray:
     """
     Find the body-frame foot position in the neutral pose.
 
     Args:
-        geometry: Benjamin's dimensions and neutral pose.
+        geometry: Benjamin's dimensions.
         leg_mount: The leg whose foot to place.
 
     Returns:
