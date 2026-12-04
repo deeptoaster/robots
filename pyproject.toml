@@ -6,7 +6,12 @@ requires = ["hatchling"]
 dev = ["mujoco-stubs", "pyright", "pytest"]
 
 [project]
-dependencies = ["gymnasium", "mujoco", "numpy"]
+dependencies = [
+  "gymnasium",
+  "mujoco",
+  "numpy",
+  "stable-baselines3",
+]
 description = "Will's pet robots"
 name = "robots"
 requires-python = ">=3.12"
@@ -14,6 +19,7 @@ version = "0.1.0"
 
 [project.scripts]
 analyze-benjamin-strokes = "benjamin.stroke_analysis:main"
+train-benjamin = "benjamin.train:main"
 view-benjamin = "benjamin.view:main"
 
 [tool.black]
