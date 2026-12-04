@@ -16,9 +16,20 @@ import numpy as np
 from numpy.typing import NDArray
 
 FloatArray = NDArray[np.float64]
+PlanarPose = tuple[float, float, float]
 
 HIP_RANGE = (-1.05, 1.05)
 KNEE_RANGE = (-0.5, 1.5)
+STROKE_LENGTH = 0.03
+STROKE_YAW = math.radians(10)
+MOTION_STROKES: dict[str, PlanarPose] = {
+    "forward": (STROKE_LENGTH, 0.0, 0.0),
+    "backward": (-STROKE_LENGTH, 0.0, 0.0),
+    "left": (0.0, STROKE_LENGTH, 0.0),
+    "right": (0.0, -STROKE_LENGTH, 0.0),
+    "turn left": (0.0, 0.0, STROKE_YAW),
+    "turn right": (0.0, 0.0, -STROKE_YAW),
+}
 TRIPODS = (
     ("left_back", "left_front", "right_middle"),
     ("left_middle", "right_back", "right_front"),
@@ -28,7 +39,7 @@ TRIPODS = (
 @dataclass(frozen=True)
 class HexapodGeometry:
     """
-    Benjamin's dimensions, masses, servo limits, and neutral pose.
+    Benjamin's dimensions, masses, servo specifications, and neutral pose.
 
     Attributes:
         acrylic_thickness: Thickness of the plate, thighs, and drumsticks.
