@@ -1,0 +1,45 @@
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
+
+[dependency-groups]
+dev = ["pyright", "pytest"]
+
+[project]
+description = "Will's pet robots"
+name = "robots"
+requires-python = ">=3.12"
+version = "0.1.0"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.pyright]
+include = ["src", "tests"]
+reportAssertAlwaysTrue = "warning"
+reportCallInDefaultInitializer = "warning"
+reportImplicitOverride = "warning"
+reportImplicitStringConcatenation = "warning"
+reportImportCycles = "warning"
+reportInvalidStringEscapeSequence = "warning"
+reportInvalidTypeVarUse = "warning"
+reportMissingSuperCall = "warning"
+reportMissingTypeStubs = "warning"
+reportPropertyTypeMismatch = "warning"
+reportSelfClsParameterName = "warning"
+reportUninitializedInstanceVariable = "warning"
+reportUnknownArgumentType = false
+reportUnknownLambdaType = "warning"
+reportUnknownMemberType = false
+reportUnknownParameterType = "warning"
+reportUnknownVariableType = false
+reportUnnecessaryTypeIgnoreComment = "warning"
+reportUnsupportedDunderAll = "warning"
+reportUnusedExpression = "warning"
+reportWildcardImportFromLibrary = "warning"
+typeCheckingMode = "strict"
+venv = ".venv"
+venvPath = "."
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
