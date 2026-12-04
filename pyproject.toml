@@ -6,7 +6,7 @@ requires = ["hatchling"]
 dev = ["mujoco-stubs", "pyright", "pytest"]
 
 [project]
-dependencies = ["mujoco", "numpy"]
+dependencies = ["gymnasium", "mujoco", "numpy"]
 description = "Will's pet robots"
 name = "robots"
 requires-python = ">=3.12"
